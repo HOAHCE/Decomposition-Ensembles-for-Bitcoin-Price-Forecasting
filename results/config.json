@@ -1,0 +1,105 @@
+{
+ "DATA_FILE": "/content/Decomposition-Ensembles-for-Bitcoin-Price-Forecasting/data/processed/BTC_USD_daily_OHLCV_processed.csv",
+ "HORIZONS": [
+  1,
+  7,
+  14,
+  28
+ ],
+ "LOOKBACK": 60,
+ "SEASONAL_PERIOD": 30,
+ "STL_WINDOW": 730,
+ "DECOMPOSITIONS": [
+  "STL",
+  "rSTL"
+ ],
+ "DEEP_MODELS": [
+  "TCN",
+  "NBEATS",
+  "GRU"
+ ],
+ "ADD_HYBRID": true,
+ "UNITS": 64,
+ "EPOCHS": 100,
+ "BATCH": 32,
+ "LR": 0.001,
+ "PATIENCE": 12,
+ "VAL_FRAC": 0.1,
+ "BLOCKS": [
+  [
+   "B1",
+   "2021-06-12",
+   "2022-06-11"
+  ],
+  [
+   "B2",
+   "2022-06-12",
+   "2023-06-11"
+  ],
+  [
+   "B3",
+   "2023-06-12",
+   "2024-06-11"
+  ],
+  [
+   "B4",
+   "2024-06-12",
+   "2025-06-11"
+  ]
+ ],
+ "SEEDS": [
+  42,
+  43,
+  44
+ ],
+ "PROPOSED": "STL-Auto",
+ "ARIMA_PQ": [
+  0,
+  1,
+  2
+ ],
+ "MCS_SIZE": 0.1,
+ "MCS_REPS": 10000,
+ "MCS_SEED": 2026,
+ "RUN_E0": true,
+ "E0_BLOCK": "B4",
+ "E0_SEEDS": [
+  42,
+  43,
+  44
+ ],
+ "RUN_SENSITIVITY": false,
+ "SENS_BLOCKS": [
+  "B1",
+  "B2",
+  "B3",
+  "B4"
+ ],
+ "SENS_SEEDS": [
+  42,
+  43,
+  44
+ ],
+ "SENS_GRID": [
+  {
+   "SEASONAL_PERIOD": 7
+  },
+  {
+   "SEASONAL_PERIOD": 365,
+   "STL_WINDOW": 1095
+  },
+  {
+   "STL_WINDOW": 365
+  },
+  {
+   "STL_WINDOW": 1095
+  },
+  {
+   "LOOKBACK": 30
+  },
+  {
+   "LOOKBACK": 90
+  }
+ ],
+ "OUT_DIR": "/content/drive/MyDrive/paper14_revision/outputs_v2_reduced"
+}
