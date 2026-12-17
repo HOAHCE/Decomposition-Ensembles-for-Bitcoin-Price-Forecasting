@@ -1,27 +1,27 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article and this repository."
-title: "Validation-Guided Decomposition Ensembles for Direct Multi-Horizon Bitcoin Price Forecasting: code, raw data and results"
+title: "Look-Ahead Bias in Decomposition-Ensemble Forecasting: A Leakage-Free Rolling-Origin Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts: code, raw data and results"
 abstract: >-
-  Code, raw and processed data and results supporting the article "Validation-Guided
-  Decomposition Ensembles for Direct Multi-Horizon Bitcoin Price Forecasting",
-  submitted to PeerJ Computer Science. Daily Bitcoin log prices (17 September
-  2014 to 11 June 2025, 3,921 observations) are decomposed with STL or robust
-  STL; TCN, N-BEATS and GRU learners forecast each component through a direct
-  multi-horizon interface, and component forecasts are combined by
-  validation-guided selection (Auto) or equal and validation-weighted
-  averaging. Forecasts are evaluated at 1, 7, 14 and 28 days over a 365-day
-  test period with ten random seeds, Diebold-Mariano tests and the Model
-  Confidence Set.
+  Code, raw and processed data and results supporting the revised article
+  "Look-Ahead Bias in Decomposition-Ensemble Forecasting: A Leakage-Free Rolling-Origin Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts", PeerJ Computer Science (under revision). Daily Bitcoin log prices
+  (17 September 2014 to 11 June 2025) are decomposed with STL or robust STL
+  refitted causally at every forecast origin; TCN, N-BEATS and GRU learners
+  forecast each component through a direct multi-horizon interface, and
+  component forecasts are combined by validation-guided selection or equal and
+  weighted averaging. Forecasts at 1, 7, 14 and 28 days are evaluated over four
+  rolling annual test blocks against random-walk, ARIMA and undecomposed deep
+  benchmarks with Diebold-Mariano tests and the Model Confidence Set; a
+  comparison with the full-series decomposition quantifies look-ahead bias.
 type: software
-version: 1.1.0
-date-released: "2026-10-07"
+version: 2.0.0
+date-released: "2026-12-04"
 license: MIT
 # Source code is MIT; the raw and processed data, figures, tables and results are
 # CC BY 4.0 (see LICENSE-DATA.md). Zenodo records a single licence, so MIT is used here.
 #
 # Concept DOI of the Zenodo archive: always resolves to the newest version.
-# Version 1.1.0 (the version for review) is 10.5281/zenodo.23202090; it
-# supersedes version 1.0.0 (10.5281/zenodo.22740177).
+# Version 2.0.0 (first revision): DOI to be added on deposit. Version 1.1.0
+# (10.5281/zenodo.23202090) contains look-ahead bias and is superseded.
 doi: 10.5281/zenodo.22740176
 identifiers:
   - type: doi
@@ -29,7 +29,7 @@ identifiers:
     description: "Zenodo concept DOI (all versions; resolves to the latest)"
   - type: doi
     value: 10.5281/zenodo.23202090
-    description: "Zenodo DOI of version 1.1.0"
+    description: "Zenodo DOI of version 1.1.0 (superseded; look-ahead bias)"
 repository-code: "https://github.com/HOAHCE/Decomposition-Ensembles-for-Bitcoin-Price-Forecasting"
 keywords:
   - Bitcoin price forecasting
@@ -38,6 +38,9 @@ keywords:
   - deep ensemble learning
   - direct multi-horizon forecasting
   - validation-guided model selection
+  - look-ahead bias
+  - data leakage
+  - rolling-origin evaluation
   - TCN
   - N-BEATS
   - GRU
@@ -54,10 +57,10 @@ authors:
   - given-names: "Cuong H."
     family-names: "Nguyen-Dinh"
     email: "cuongndh@ufm.edu.vn"
-    affiliation: "University of Finance and Marketing, Hue, Viet Nam"
+    affiliation: "University of Finance and Marketing, Ho Chi Minh City, Viet Nam"
 preferred-citation:
   type: article
-  title: "Validation-Guided Decomposition Ensembles for Direct Multi-Horizon Bitcoin Price Forecasting"
+  title: "Look-Ahead Bias in Decomposition-Ensemble Forecasting: A Leakage-Free Rolling-Origin Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts"
   journal: "PeerJ Computer Science"
   status: submitted
   authors:

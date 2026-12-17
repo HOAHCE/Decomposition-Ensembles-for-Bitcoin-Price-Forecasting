@@ -11,7 +11,8 @@ private or deleted — so the repository is archived on
 | :--- | :--- | :--- |
 | **Concept DOI** (all versions) | [10.5281/zenodo.22740176](https://doi.org/10.5281/zenodo.22740176) | Always resolves to the newest version. Cite this one in the article and in `CITATION.cff`. |
 | Version 1.0.0 (September 2026) | 10.5281/zenodo.22740177 | Early snapshot with Vietnamese notebook comments. **Superseded; do not use.** |
-| **Version 1.1.0** (7 October 2026) | [10.5281/zenodo.23202090](https://doi.org/10.5281/zenodo.23202090) | **The version for review.** Identical to GitHub release `v1.1.0` (the ZIP has MD5 `c00fee19f4637fedbb0d1ce8eb382046`). |
+| Version 1.1.0 (7 October 2026) | [10.5281/zenodo.23202090](https://doi.org/10.5281/zenodo.23202090) | First submission. **Superseded: its decomposition was fitted on the full series (look-ahead bias).** Identical to GitHub release `v1.1.0` (the ZIP has MD5 `c00fee19f4637fedbb0d1ce8eb382046`). |
+| **Version 2.0.0** (December 2026) | to be added | **The version for the first revision.** Identical to GitHub release `v2.0.0`. |
 
 The record was created by a manual upload of a ZIP of the repository, not by
 the Zenodo–GitHub integration. New versions are therefore added **manually, as
@@ -24,8 +25,9 @@ this repository: either would create a second, unrelated concept DOI.
 Only the owner of the Zenodo record can do this.
 
 1. **GitHub release.** On GitHub, open *Releases → Draft a new release*:
-   tag `v1.1.0` (create it on publish), target `main`, title
-   `v1.1.0 — PeerJ resubmission (version for review)`, and publish. Download
+   tag `v2.0.0` (create it on publish), target `main`, title
+   `v2.0.0 — leakage-free re-evaluation (first revision)`, and publish
+   (for v2.0.0 the release is already created by the maintainers). Download
    *Source code (zip)* from the release page.
 2. **New version on Zenodo.** Log in to Zenodo, open
    <https://zenodo.org/records/22740177> and click **New version**.
@@ -36,11 +38,11 @@ Only the owner of the Zenodo record can do this.
    | Field | Value |
    | :--- | :--- |
    | Resource type | Software |
-   | Title | Validation-Guided Decomposition Ensembles for Direct Multi-Horizon Bitcoin Price Forecasting: code, raw data and results |
+   | Title | Look-Ahead Bias in Decomposition-Ensemble Forecasting: A Leakage-Free Rolling-Origin Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts: code, raw data and results |
    | Publication date | date of the release |
-   | Creators | Tran Thai, Hoa — University of Economics, Hue University · Le, Thanh Manh — University of Sciences, Hue University · Nguyen-Dinh, Cuong H. — University of Finance and Marketing (contact person) |
+   | Creators | Tran Thai, Hoa — University of Economics, Hue University · Le, Thanh Manh — University of Sciences, Hue University · Nguyen-Dinh, Cuong H. — University of Finance and Marketing, Ho Chi Minh City (contact person) |
    | Description | the `description` field of `.zenodo.json` |
-   | Version | 1.1.0 |
+   | Version | 2.0.0 |
    | Licenses | MIT License (code) and Creative Commons Attribution 4.0 International (data, tables, figures, results) |
    | Keywords | the `keywords` of `.zenodo.json` |
    | Related works | *Is supplement to* — URL — `https://github.com/HOAHCE/Decomposition-Ensembles-for-Bitcoin-Price-Forecasting` |
@@ -64,13 +66,13 @@ files.
 > The code, raw data and results underlying this article are available on
 > GitHub at
 > https://github.com/HOAHCE/Decomposition-Ensembles-for-Bitcoin-Price-Forecasting
-> and archived on Zenodo at https://doi.org/10.5281/zenodo.23202090
-> (version 1.1.0; all versions: https://doi.org/10.5281/zenodo.22740176).
+> and archived on Zenodo at https://doi.org/10.5281/zenodo.NNNNNNNN
+> (version 2.0.0; all versions: https://doi.org/10.5281/zenodo.22740176).
 
 ## Before each release, check
 
-- [ ] `python code/prepare_data.py --check` and `python code/verify_tables.py`
-      pass on `main`.
+- [ ] `python code/prepare_data.py --check` passes on `main`, and the notebook's
+      leakage tests (Section 7) pass in the published run.
 - [ ] The version number is updated in `CITATION.cff`, `.zenodo.json` and
       `CHANGELOG.md`.
 - [ ] Authors, affiliations and the corresponding-author email agree in

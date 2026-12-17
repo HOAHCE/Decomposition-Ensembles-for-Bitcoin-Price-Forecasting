@@ -4,6 +4,54 @@ All versions are archived on Zenodo under the concept DOI
 [10.5281/zenodo.22740176](https://doi.org/10.5281/zenodo.22740176), which always
 resolves to the latest version.
 
+## 2.0.0 — December 2026 (version for the first revision)
+
+Zenodo DOI: to be added on deposit · GitHub release `v2.0.0`.
+Accompanies the revised manuscript CS-2026:09:149124, now titled
+*Look-Ahead Bias in Decomposition–Ensemble Forecasting: A Leakage-Free Rolling-Origin Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts*.
+
+### Why a major version
+The reviewers showed that the v1.1.0 experiment was not causal: STL and robust
+STL were fitted on the complete series before the split, scaling was estimated
+before the validation block was set aside, target windows crossed the
+training/validation boundary, the model tested with Diebold–Mariano was chosen
+on the test set, and EnsWgt weights came from standardised component losses.
+Version 2.0.0 rebuilds the experiment; its conclusions differ from v1.1.0.
+
+### Experiment
+- New notebook `code/leakage_free_experiments.ipynb` (saved with the outputs of
+  the published run): causal STL/rSTL refitted at every forecast origin on the
+  last 730 days; purged train/validation split (gap 28 days); scalers fitted on
+  training origins only; explicit validation block for early stopping.
+- Selection and weights use the validation error of the reconstructed log
+  price; new rules AutoRecon and AutoH; every selection and weight is logged.
+- Proposed model fixed in advance (STL-Auto); DM tests with Newey–West
+  long-run variance, HLN correction and Holm adjustment; MCS with documented
+  bootstrap settings and a fixed seed; per-run and seed-averaged results are
+  reported separately.
+- Four rolling annual test blocks (June 2021 – June 2025) with an expanding
+  development window; driftless random walk added; ARIMA order and drift
+  chosen by AIC per block.
+- Directional-accuracy baselines (always-up, drift sign, momentum) and the
+  Pesaran–Timmermann test; mean signed error (Bias) and N per horizon.
+- Leakage tests (future perturbation, target-boundary assertions) and
+  experiment E0 (full-series STL vs. causal STL).
+- Forecast-origin-level export `forecasts_long.csv.gz`.
+
+### Results
+- `results/` now holds the v2 outputs. With a causal decomposition, no
+  decomposition-based model is more accurate than the random walk at any
+  horizon; ARIMA(0,1,0) with drift is the most accurate model pooled over the
+  four blocks.
+
+### Repository
+- The v1.1.0 notebook, scripts, tables, figures and results moved unchanged to
+  `legacy_v1/` (look-ahead bias; kept for E0).
+- `data/README.md`: the full-series STL components file is marked descriptive
+  only; the v2 block design is documented.
+- Affiliation of the third author corrected to Ho Chi Minh City; both
+  corresponding authors listed consistently.
+
 ## 1.1.0 — 7 October 2026 (version for review)
 
 [10.5281/zenodo.23202090](https://doi.org/10.5281/zenodo.23202090) · GitHub

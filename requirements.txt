@@ -1,19 +1,18 @@
 # Python dependencies (Python >= 3.10).
 #
-# Published run: Google Colab, Python 3.13, TensorFlow 2.20.0, NVIDIA T4 GPU.
+# Published run (v2.0.0): Google Colab, Python 3.13, TensorFlow 2.21.0, CPU runtime.
 # The other packages came from the Colab image (or were installed by the
 # notebook's first cell), so only lower bounds are given. The repository
-# workflow was also tested on Linux/CPU with Python 3.11, numpy 2.4.6,
-# pandas 3.0.6, scipy 1.17.1, statsmodels 0.15.0, pmdarima 2.1.1, arch 8.0.0,
-# matplotlib 3.11.2 and TensorFlow 2.20.0.
+# quick profile was also tested on Linux/CPU with Python 3.13, numpy 2.5.3,
+# pandas 3.0.5, scipy 1.18.1, statsmodels 0.15.0, arch 9.0.0 and TensorFlow 2.20.0.
 
 # Deep component learners: TCN, N-BEATS, GRU, LSTM (tf.keras).
 # CPU-only alternative: tensorflow-cpu==2.20.0
-tensorflow==2.20.0
+tensorflow>=2.20
 
 # STL / robust STL decomposition, ARIMA, ADF and KPSS tests
 statsmodels>=0.14
-# ARIMA order selection (auto_arima)
+# ARIMA order selection in the legacy v1.1.0 notebook only (v2 uses an AIC grid in statsmodels)
 pmdarima>=2.0
 # Model Confidence Set
 arch>=6.0
@@ -27,7 +26,6 @@ matplotlib>=3.7
 jupyter
 nbconvert
 
-# Only for code/verify_tables.py (reads tables/*.docx) and
-# code/extract_notebook_results.py (parses the notebook's HTML tables)
+# Only for the legacy v1.1.0 scripts in legacy_v1/code/
 python-docx>=1.0
 lxml>=4.9

@@ -1,68 +1,64 @@
-# Results
+# Results (v2.0.0, leakage-free re-evaluation)
 
-Machine-readable results behind Tables 1 and 3–7 and Figures 2–5. All forecast
-metrics are computed over the 365-day test period (2024-06-12 to 2025-06-11).
-Seed statistics use ten random seeds (42–51).
+Outputs of the published `reduced` run of
+[`code/leakage_free_experiments.ipynb`](../code/leakage_free_experiments.ipynb):
+four rolling annual test blocks (B1 2021-06-12 to 2022-06-11, B2 2022-06-12 to
+2023-06-11, B3 2023-06-12 to 2024-06-11, B4 2024-06-12 to 2025-06-11), three
+seeds (42, 43, 44), horizons h = 1, 7, 14, 28 days. The exact settings of the
+run are in [`config.json`](config.json). The sensitivity grid was not run in
+this profile (`RUN_SENSITIVITY: false`), so there is no `sensitivity.csv`.
 
-The files except `descriptive_statistics.csv` were exported from the stored
-outputs of the published notebook run by
-[`../code/extract_notebook_results.py`](../code/extract_notebook_results.py).
-Because they come from the notebook's displayed tables, values carry the four
-decimal places shown there. A fresh run of the notebook writes the same files, at
-full precision, to `outputs/`.
+`scope` is a test block (`B1` to `B4`) or `Pooled` (all four blocks). Prices
+are in US dollars. RMSE, MAE and Bias are in USD; MAPE and DA are in percent.
+Model checkpoints are not included.
 
-Model names follow the code: `RobustSTL-…` is the article's `rSTL-…`, `NBEATS`
-is `N-BEATS`, and `TCN(direct)` is `TCN (direct)`.
+## Summary tables (model × horizon)
 
-| File | Contents | Used for |
-| :--- | :--- | :--- |
-| `descriptive_statistics.csv` | Mean, SD, min, max, skewness, excess kurtosis, ADF and KPSS p-values of Close, ln(Close) and the log return (written by `code/descriptive_statistics.py`). | Table 1 |
-| `RMSE_mean_matrix.csv` | Mean RMSE (USD) across seeds; 19 models × 4 horizons. | Table 3, Figures 3 and 5 |
-| `R2_mean_matrix.csv` | Mean R² across seeds; 19 models × 4 horizons. | Table 4, Figure 2 |
-| `MAPE_mean_matrix.csv` | Mean MAPE (%) across seeds; 19 models × 4 horizons. | Table 5, Figure 4 |
-| `MCS_h1.csv`, `MCS_h7.csv`, `MCS_h14.csv`, `MCS_h28.csv` | Model Confidence Set p-values per horizon, from the squared errors of the seed-averaged forecasts. Models with p ≥ 0.10 belong to the confidence set. | † markers in Tables 3–5; Table 6 |
-| `best_per_horizon.csv` | Leading model per horizon (lowest mean RMSE) with RMSE mean ± SD, R², MAPE, DA, MCS membership and the Wilcoxon test against the strongest benchmark. | Table 6 |
-| `DM_seedavg.csv` | Diebold–Mariano tests (Harvey–Leybourne–Newbold correction) of STL-Auto against each undecomposed benchmark, on seed-averaged forecasts. | Table 7 |
-| `wilcoxon_seed_excerpt.csv` | One-sided Wilcoxon signed-rank tests across seeds, proposed vs. benchmark: the 30 rows displayed in the notebook (STL-TCN, STL-NBEATS and STL-GRU at h = 1 and 28). Across all 280 comparisons, 85% are significant at p < 0.05. | Supporting evidence |
-| `overall_rank.csv` | Average rank by RMSE across the four horizons (scale-free), top eight models. | Supporting evidence |
+Rows are the 24 models; columns are the horizons 1, 7, 14 and 28. Values are
+seed means.
 
-## Column dictionary
+| File | Content |
+|---|---|
+| `RMSE_mean_{B1..B4,Pooled}.csv` | RMSE, mean over seeds |
+| `RMSE_std_{B1..B4,Pooled}.csv` | RMSE, standard deviation over seeds |
+| `MAPE_mean_{B1..B4,Pooled}.csv` | MAPE |
+| `R2_mean_{B1..B4,Pooled}.csv` | R² |
+| `Bias_mean_{B1..B4,Pooled}.csv` | Mean signed error (forecast minus actual) |
+| `DA_mean_{B1..B4,Pooled}.csv` | Directional accuracy |
+| `leading_model_per_horizon.csv` | Most accurate model per scope and horizon, its metrics, MCS membership and the random-walk RMSE |
+| `rmse_by_block_and_horizon.png` | RMSE by block and horizon |
 
-| Column | Meaning |
-| :--- | :--- |
-| `Model` / `Model name` | Model specification (code naming, see above) |
-| `1`, `7`, `14`, `28` | Forecast horizon h in days |
-| `Pvalue` | MCS p-value |
-| `h` | Forecast horizon (days) |
-| `Leader` | Model with the lowest mean RMSE at that horizon |
-| `RMSE` | Mean ± standard deviation of RMSE across seeds (USD) |
-| `R2`, `MAPE`, `DA` | Mean R², MAPE (%) and directional accuracy (%) of the leader |
-| `in_MCS` | Whether the leader belongs to the 90% Model Confidence Set |
-| `vs_baseline` | Strongest undecomposed benchmark at that horizon |
-| `Wilcoxon_p`, `beats_baseline` | Wilcoxon p-value of the leader vs. that benchmark, and whether p < 0.05 |
-| `Top3` | Three best models with their mean RMSE (truncated in the notebook display) |
-| `Proposed`, `Baseline` | Compared models |
-| `DM`, `p` | Diebold–Mariano statistic (negative = proposed model more accurate) and two-sided p-value |
-| `Conclusion` | `proposed better`, `baseline better` or `no difference` at the 5% level |
-| `test_type` | `one-sample` (deterministic benchmark: ARIMA, RW-drift) or `paired` (stochastic benchmark) |
-| `RMSE_mean`, `RMSE_std`, `base_RMSE` | Proposed model's mean and SD of RMSE across seeds; benchmark RMSE |
-| `wilcoxon_p`, `significant` | Wilcoxon p-value and whether p < 0.05 |
-| `avg_rank`, `avg_RMSE` | Mean rank and mean RMSE across the four horizons |
+## Metrics in long form
 
-## Files produced only by a full re-run
+| File | Content |
+|---|---|
+| `metrics_per_run.csv` | One row per scope, model, horizon and seed: N, RMSE, MAE, MAPE, R², Bias, DA |
+| `metrics_seed_averaged.csv` | Metrics of the seed-averaged forecast |
+| `metrics_mean_sd.csv` | Mean and standard deviation of the per-run metrics over seeds |
+| `forecasts_long.csv.gz` | Every forecast: block, model, seed (−1 for deterministic models), origin date, horizon, target date, closing price at origin and target, forecast |
 
-Two tables were longer than the notebook's display limit and are therefore not
-included here: `aggregate_mean_std.csv` (all metrics with standard deviations,
-76 rows) and `seed_averaged_metrics.csv` (metrics of the seed-averaged forecasts,
-76 rows). The per-seed files `metrics_seed42.csv` … `metrics_seed51.csv`, the full
-`wilcoxon_seed.csv` (280 rows) and the diagnostic plots are also written to
-`outputs/` when the notebook runs.
+## Tests
 
-## Checking the tables
+| File | Content |
+|---|---|
+| `DM_tests.csv` | Diebold–Mariano tests of the proposed model (STL-Auto) against each comparator: Newey–West long-run variance, HLN correction, Holm-adjusted p (`p_holm`), count of runs significantly better or worse |
+| `MCS.csv` | Model Confidence Set p-values and membership (size 0.10, 10,000 bootstrap replications, seed 2026) |
+| `wilcoxon_seed.csv` | One-sided Wilcoxon test across seeds of the RMSE difference |
+| `directional_accuracy.csv` | Share of up moves, DA of the naive baselines (always up, drift sign, momentum) and selected models, Pesaran–Timmermann test |
 
-```bash
-python code/verify_tables.py
-```
+## Transparency logs
 
-compares every value, † marker, bold best value and significance star in
-Tables 1 and 3–7 with the files above (305 checks).
+| File | Content |
+|---|---|
+| `selection_log.csv` | Component chosen by Auto, AutoRecon and AutoH, validation RMSE of the reconstructed log price, and EnsWgt weights, per block and seed |
+| `arima_specification.csv` | ARIMA order and trend chosen by AIC per block and series |
+| `training_log.csv` | Best epoch and epochs run per block, seed and network |
+| `leakage_tests.csv` | Future-perturbation test: maximum change of the inputs at each sampled origin when the future is altered, for causal STL (always 0) and full-series STL |
+| `E0_full_series_vs_causal_STL.csv` | Experiment E0 on block B4: RMSE and DA with full-series STL (look-ahead) and causal STL |
+
+## Other
+
+| File | Content |
+|---|---|
+| `descriptive_statistics.csv` | Table 1, produced by [`code/descriptive_statistics.py`](../code/descriptive_statistics.py) |
+| `config.json` | Settings of the published run |
