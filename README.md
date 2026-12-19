@@ -1,6 +1,7 @@
 # Look-Ahead Bias in Decomposition–Ensemble Forecasting: A Leakage-Free Rolling-Origin Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740176.svg)](https://doi.org/10.5281/zenodo.22740176)
+[![DOI v2.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25365114.svg)](https://doi.org/10.5281/zenodo.25365114)
 
 Code, raw data and results supporting the revised article submitted to
 **PeerJ Computer Science** (manuscript CS-2026:09:149124).
@@ -13,8 +14,9 @@ Code, raw data and results supporting the revised article submitted to
 > because the revised article quantifies their look-ahead bias (experiment E0).
 > All versions share the concept DOI
 > [10.5281/zenodo.22740176](https://doi.org/10.5281/zenodo.22740176), which
-> always resolves to the latest version. Changes are listed in
-> [`CHANGELOG.md`](CHANGELOG.md).
+> always resolves to the latest version; version 2.0.0 is archived as
+> [10.5281/zenodo.25365114](https://doi.org/10.5281/zenodo.25365114).
+> Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 **Authors:** Hoa Tran Thai<sup>1,\*</sup>, Thanh Manh Le<sup>2</sup>,
 Cuong H. Nguyen-Dinh<sup>3,\*</sup>
@@ -179,10 +181,11 @@ forecast by block, model, seed, origin date and horizon.
 > Re-Evaluation of Multi-Horizon Bitcoin Price Forecasts. *PeerJ Computer
 > Science* (under revision).
 
-Code and data: Zenodo, concept DOI
-[10.5281/zenodo.22740176](https://doi.org/10.5281/zenodo.22740176)
-(version 2.0.0 DOI to be added on deposit). Machine-readable metadata are in
-[`CITATION.cff`](CITATION.cff).
+Code and data: Zenodo, version 2.0.0 DOI
+[10.5281/zenodo.25365114](https://doi.org/10.5281/zenodo.25365114)
+(concept DOI for all versions:
+[10.5281/zenodo.22740176](https://doi.org/10.5281/zenodo.22740176)).
+Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 
 Data source: Yahoo Finance, `BTC-USD` daily prices.
 
